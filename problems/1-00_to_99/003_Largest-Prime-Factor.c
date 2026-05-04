@@ -1,45 +1,6 @@
 #include <stdio.h>
+#include <stdbool.h>
 
-int ex01() {
-
-    int scanned_number = 1000 ;
-    int sumOfMultiples = 0;
-
-    for (int multiple=1; multiple<scanned_number; multiple++) {
-        if (multiple % 3 == 0 || multiple % 5 == 0) {
-
-            sumOfMultiples += multiple ;
-        }
-    }
-
-    return sumOfMultiples ;
-
-}
-
-long long int ex02() {
-
-    const int fibo_init_1 = 1, fibo_init_2 = 2 ;
-    const long long int limit = 4000000 ;
-    long long int sum_even_fibo = 2 ;
-
-    int fibo_a = fibo_init_1, fibo_b = fibo_init_2 ;
-
-    while ( fibo_a + fibo_b < limit ) {
-
-        int fibo_temp = fibo_a + fibo_b ;
-
-        fibo_a = fibo_b ;
-        fibo_b = fibo_temp ;
-
-        printf("F.a = %lli | F.b = %lli\n", fibo_a, fibo_b ) ;
-
-        if ( fibo_b % 2 == 0 ) {
-            sum_even_fibo += fibo_b ;
-        }
-    }
-
-    return sum_even_fibo ;
-}
 
 bool isPrime( long long int x ) {
 
@@ -109,51 +70,9 @@ long long int ex03() {
 
 }
 
-
-int number_digitLength( int x ) {
-
-    int buffer = x ;
-    int digitCounter = 0 ;
-
-    while (buffer > 0) {
-        buffer /= 10 ;
-        digitCounter ++ ;
-    }
-
-    return digitCounter ;
-}
-
-bool isNumberPalindrome( int x ) {
-
-
-
-}
-
-int ex04() {
-
-    int max3digits = 999 ;
-    int maxPalindrome = 0 ;
-
-    for (int i=1; i<=max3digits ; i++) {
-        for (int j=1; j<=max3digits ; j++) {
-
-            int testMultiplication = i * j ;
-
-            if ( isNumberPalindrome(testMultiplication) && testMultiplication > maxPalindrome) {
-                maxPalindrome = testMultiplication ;
-            }
-        }
-    }
-
-    return maxPalindrome ;
-}
-
 int main(void) {
 
-    //int ex1_answer = ex01() ; printf("%i", ex1_answer) ;
-    //long long int ex2_answer = ex02() ; printf("%lli", ex2_answer) ;
-    //long long int ex3_answer = ex03() ; printf("%lli", ex3_answer) ;
-    long long int ex4_answer = ex04() ; printf("%lli", ex4_answer) ;
+    long long int ex3_answer = ex03() ; printf("%lli", ex3_answer) ;
 
     return 0;
 }

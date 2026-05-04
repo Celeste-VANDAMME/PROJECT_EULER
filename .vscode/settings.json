@@ -1,0 +1,9 @@
+{
+    "cmake.sourceDirectory": "D:/programs/github_desktop/repo/PROJECT_EULER/Exercices_1_25",
+
+    "C_Cpp.default.compilerPath": "D:/programs/msys_2/ucrt64/bin/gcc.exe",
+    "C_Cpp.default.cStandard": "c23",
+    "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+    "C_Cpp.errorSquiggles": "enabled"
+
+}
