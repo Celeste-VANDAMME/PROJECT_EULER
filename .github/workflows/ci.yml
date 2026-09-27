@@ -1,0 +1,57 @@
+name: C & Python CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  c:
+    name: Compile C files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compile all C sources (C23)
+        shell: bash
+        run: |
+          mapfile -d '' -t sources < <(find . -type f -name '*.c' -not -path './.git/*' -print0)
+
+          if (( ${#sources[@]} == 0 )); then
+            echo "No C files found; skipping."
+            exit 0
+          fi
+
+          build_dir=$(mktemp -d)
+          trap 'rm -rf "$build_dir"' EXIT
+
+          for i in "${!sources[@]}"; do
+            echo "Compiling ${sources[$i]}"
+            gcc -std=c2x -Wall -Wextra -Wpedantic -c "${sources[$i]}" -o "$build_dir/$i.o"
+          done
+
+  python:
+    name: Python syntax and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Check all Python sources
+        shell: bash
+        run: |
+          mapfile -d '' -t sources < <(find . -type f -name '*.py' -not -path './.git/*' -print0)
+
+          if (( ${#sources[@]} == 0 )); then
+            echo "No Python files yet; skipping."
+            exit 0
+          fi
+
+          python -m py_compile "${sources[@]}"
+          python -m pip install --disable-pip-version-check ruff
+          ruff check --output-format=github "${sources[@]}"
